@@ -1,0 +1,16 @@
+name: RemoteTargetiPadDaemon
+options:
+  bundleIdPrefix: com.soni08.remotetarget
+targets:
+  RemoteTargetiPadDaemon:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "2"
+        INFOPLIST_KEY_CFBundleDisplayName: RemoteTargetiPadDaemon
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIBackgroundModes: "fetch remote-notification"
