@@ -1,0 +1,30 @@
+name: Build iPadOS Background Target
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build iPadOS target
+        run: |
+          xcodebuild -scheme RemoteTargetiPadDaemon \
+            -destination 'generic/platform=iPadOS' \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package iPadOS ZIP
+        run: |
+          mkdir -p out_ipad
+          find ~/Library/Developer/Xcode/DerivedData -name "RemoteTargetiPadDaemon.app" -exec cp -R {} out_ipad/ \;
+          ditto -c -k --sequesterRsrc --keepParent out_ipad RemoteTargetiPadDaemon-ipadOS.zip
+      - name: Upload iPadOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: remote-target-ipados-daemon
+          path: RemoteTargetiPadDaemon-ipadOS.zip
